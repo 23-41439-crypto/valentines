@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink-bg:#ffd6e7;
+  --pink-card:#ff9ebc;
+  --pink-text:#b30047;
+  --pink-title:#e6005c;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:'Baloo 2', cursive;
+}
+
+body{
+  margin:0;
+  background:var(--pink-bg);
+  overflow:hidden;
+}
+
+/* Pages */
+.page{
+  display:none;
+  width:100vw;
+  height:100vh;
+  position:absolute;
+  top:0;
+  left:0;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+
+.active{display:flex;}
+
+h1{
+  color:var(--pink-title);
+  font-size:42px;
+  margin-bottom:15px;
+}
+
+p{color:var(--pink-text);}
+
+/* Buttons */
+.btn{
+  background:var(--pink-card);
+  border:none;
+  border-radius:30px;
+  padding:15px 38px;
+  margin:10px;
+  color:var(--pink-text);
+  font-size:18px;
+  cursor:pointer;
+  transition:0.25s;
+  box-shadow:0 8px 15px rgba(0,0,0,0.15);
+}
+
+.btn:hover{transform:scale(1.08);}
+
+/* Hearts */
+.hearts span{
+  position:absolute;
+  color:#ff4d88;
+  animation:float 6s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:0;}
+  30%{opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Gifts */
+.gifts{
+  display:flex;
+  gap:25px;
+  margin-top:30px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.gift{
+  background:var(--pink-card);
+  border-radius:25px;
+  padding:30px;
+  width:180px;
+  height:130px;
+  cursor:pointer;
+  color:var(--pink-text);
+  font-size:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:0.3s;
+  box-shadow:0 12px 22px rgba(0,0,0,0.18);
+}
+
+.gift:hover{transform:scale(1.12);}
+
+/* Modals */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+  padding:15px;
+}
+
+.modal-content{
+  background:#fff;
+  border-radius:25px;
+  padding:25px;
+  text-align:center;
+  max-width:420px;
+  width:100%;
+  animation:pop 0.3s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0.7);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+/* Image grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  max-width:320px;
+  margin:auto;
+}
+
+.grid img{
+  width:100%;
+  border-radius:10px;
+  object-fit:cover;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  h1{font-size:30px;}
+  .btn{font-size:16px;padding:12px 28px;}
+  .gifts{flex-direction:column;}
+  .gift{width:90vw;height:90px;font-size:20px;}
+  iframe{width:100%;height:200px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <h1>Hey there,<br>Will you be my Valentine? 💖</h1>
+  <div>
+    <button class="btn" onclick="yes()">YES OF COURSE</button>
+    <button class="btn" onclick="no()">NO THANK YOU</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h1>Try again please :( 💔</h1>
+  <button class="btn" onclick="back()">Try Again</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <h1>Yay, you said yes! 💕</h1>
+  <p>I made these for you hehe 💘</p>
+  <div class="gifts">
+    <div class="gift" onclick="openGift1()">🎁 Gift 1</div>
+    <div class="gift" onclick="openGift2()">🎥 Gift 2</div>
+    <div class="gift" onclick="openGift3()">💌 Gift 3</div>
+  </div>
+</div>
+
+<!-- MODAL 1 -->
+<div id="modal1" class="modal" onclick="closeModal(event,'modal1')">
+  <div class="modal-content">
+    <h2>Our Memories 💖</h2>
+    <div class="grid">
+      <img src="pic1.jpg">
+      <img src="pic2.jpg">
+      <img src="pic3.jpg">
+      <img src="pic4.jpg">
+      <img src="pic5.jpg">
+      <img src="pic6.jpg">
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2 (YouTube No-Cookie) -->
+<div id="modal2" class="modal" onclick="closeModal(event,'modal2')">
+  <div class="modal-content">
+    <h2>For You 💕</h2>
+    <p>This song reminds me of us 💖</p>
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/8lbRDzhjqeM?rel=0&modestbranding=1"
+      width="100%"
+      height="230"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+</div>
+
+<!-- MODAL 3 -->
+<div id="modal3" class="modal" onclick="closeModal(event,'modal3')">
+  <div class="modal-content">
+    <h2>To My LAB 💌</h2>
+    <p>
+      Love, gusto ko lang sabihin na thankful ako sayo.  
+      You make my days lighter, lalo na pag pagod ako sa school.  
+      Kahit simpleng usap lang, okay na ako.  
+
+      <br><br>
+      I appreciate you for being patient and understanding with me.  
+      With you, hindi ko kailangan magpanggap pwede lang akong maging sarili ko.  
+
+      <br><br>
+      Simple lang tayo, pero masaya ako.  
+      Kahit walang bonggang plans, sapat na yung time natin at yung presence mo.  
+
+      <br><br>
+      I’ll keep trying to be better, for myself and for us.  
+      Nandito lang ako palagi para sayo 🤍
+    </p>
+  </div>
+</div>
+
+<script>
+function yes(){show('page3')}
+function no(){show('page2')}
+function back(){show('page1')}
+
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function openGift1(){document.getElementById('modal1').style.display='flex'}
+function openGift2(){document.getElementById('modal2').style.display='flex'}
+function openGift3(){document.getElementById('modal3').style.display='flex'}
+
+function closeModal(e,id){
+  if(e.target.id===id){
+    document.getElementById(id).style.display='none';
+    // stop video when modal closes
+    if(id === 'modal2'){
+      const iframe = document.querySelector('#modal2 iframe');
+      iframe.src = iframe.src;
+    }
+  }
+}
+
+/* Floating hearts */
+const hearts=document.getElementById('hearts');
+setInterval(()=>{
+  const h=document.createElement('span');
+  h.innerHTML='❤';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(Math.random()*20+12)+'px';
+  h.style.animationDuration=(Math.random()*3+4)+'s';
+  hearts.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},350);
+</script>
+
+</body>
+</html>
